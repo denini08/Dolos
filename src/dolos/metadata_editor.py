@@ -219,5 +219,5 @@ class MetadataEditor:
                 if file_path.is_file():
                     arcname = file_path.relative_to(directory)
                     # Skip files we already added
-                    if str(arcname) not in ('[Content_Types].xml', '_rels/.rels'):
+                    if arcname.as_posix() not in ('[Content_Types].xml', '_rels/.rels'):
                         zipf.write(file_path, arcname)
