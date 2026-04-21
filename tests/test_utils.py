@@ -1,6 +1,7 @@
 """Tests for utility functions."""
 
 import pytest
+import random
 from datetime import datetime
 from dolos.utils import (
     generate_random_intervals,
@@ -12,6 +13,12 @@ from dolos.utils import (
 
 class TestUtils:
     """Test utility functions."""
+
+    @pytest.fixture(autouse=True)
+    def seed_random(self):
+        """Set random seed for deterministic tests."""
+        random.seed(42)
+        yield
 
     def test_generate_random_intervals(self):
         """Test generating random intervals."""

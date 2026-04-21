@@ -2,6 +2,7 @@
 
 import pytest
 import tempfile
+import random
 from pathlib import Path
 from datetime import datetime
 from dolos.metadata_manager import MetadataManager
@@ -9,6 +10,12 @@ from dolos.metadata_manager import MetadataManager
 
 class TestMetadataManager:
     """Test metadata management functionality."""
+
+    @pytest.fixture(autouse=True)
+    def seed_random(self):
+        """Set random seed for deterministic tests."""
+        random.seed(42)
+        yield
 
     @pytest.fixture
     def temp_db(self):
